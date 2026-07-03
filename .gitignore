@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Model artifacts (large binaries)
+*.pt
+*.gguf
+*.pth
+
+# Training outputs
+*.png
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temp
+*.py~
+.claude/scheduled_tasks.lock
