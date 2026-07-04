@@ -1,5 +1,5 @@
 import torch
-from rhmlib.model import RHMLanguageModel
+from experimental.rhm_language_model import RHMLanguageModel
 
 
 class RHMInferenceEngine:

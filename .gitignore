@@ -18,6 +18,11 @@ build/
 *.png
 *.log
 
+# Corpus (large text files, built locally)
+combined_corpus.txt
+corpus_parts/
+
+
 # IDE
 .vscode/
 .idea/

@@ -1,9 +1,9 @@
 import os
 import torch
 import torch.nn as nn
-from ..layers import RHMCell
-from ..manifold import MCF_Flow, ConsciousnessIntegral
-from ..utils.metrics import CoherenceMetrics
+from experimental.layers import RHMCell
+from experimental.manifold import MCF_Flow, ConsciousnessIntegral
+from experimental.coherence_metrics import CoherenceMetrics
 
 
 class RHMLanguageModel(nn.Module):

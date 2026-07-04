@@ -1,75 +1,90 @@
 # MCF / RHM Language Model
 
-Experimental PyTorch implementation of a character-level language model with **Manifold Collapse Framework (MCF)**, **Recurrent Holographic Memory (RHM)**, **Boundary Protocol Theory (BPT)** manifold analysis, and **Dark Reasoning Architecture** — a custom gated recurrent architecture designed for exploring self-referential cognitive dynamics.
+Experimental PyTorch character-level language model with **Manifold Collapse Framework (MCF)**, **Recurrent Holographic Memory (RHM)**, and **Boundary Protocol Theory (BPT)** manifold analysis.
 
 ## Architecture
 
 ```
-Token → Embedding → [DarkReasoningCell × N] → Linear → Logits
-                        │
-                        ├─ Main state (standard GRU-style gated update)
-                        ├─ Shadow state (explores rejected hypotheses)
-                        ├─ Tension bridge (main-shadow divergence monitor)
-                        └─ BPT Manifold Analysis
-                           ├─ Symbolic Metric Tensor (Fisher + Affective + Social)
-                           ├─ Narrative Curvature Flow
-                           ├─ Phase Transition Detection
-                           └─ Ritual Geodesic Pump
+Token → Embedding → [MCF_RHM_Cell × 3] → Linear → Logits
+              │
+              ├─ Input embedding (256-dim)
+              ├─ 3-layer stacked GRU cells (512-dim hidden)
+              │     ├─ gate_r: reset gate
+              │     ├─ gate_p: update gate
+              │     └─ candidate projection
+              │
+              └─ BPT Manifold Monitoring (train time)
+                    ├─ SymbolicMetricTensor
+                    ├─ NarrativeCurvatureFlow
+                    └─ PhaseTransitionDetector
 ```
-
-### Key Components
-
-| Layer | Description |
-|---|---|
-| `MCF_RHM_Cell` | GRU-style gated recurrent cell (resonance gate, priority gate, candidate projection) |
-| `DarkReasoningCell` | Dual main+shadow state cell with tension-based self-correction |
-| `SymbolicMetricTensor` | BPT belief manifold geometry: g = α·F + ε·(β·A + γ·S) |
-| `NarrativeCurvatureFlow` | Mean curvature flow on belief manifolds |
-| `ShadowAnalyzer` | Tracks rejected hypotheses and boundary contact during generation |
-| `AdversarialSelfInterrogator` | Internal devil's advocate — tests conclusions under interrogation |
 
 ## Quick Start
 
 ```bash
-# Install
 pip install -r requirements.txt
 
-# Train (character-level LM on Shakespeare corpus)
-# Produces rhm_checkpoint.pt
-python train.py
+# Build a custom corpus (downloads PD texts, merges with local files)
+python build_corpus.py
 
-# Train with BPT metrics monitoring (until coherence thresholds met)
+# Train
 python train_bpt.py
 
-# Inference
-python inference.py                    # Default prompt "ROMEO:"
-python inference.py --interactive      # REPL mode; type 'status' for metrics
+# Generate (from BPT checkpoint)
+python inference_bpt.py                          # default "ROMEO:", temp=0.8
+python inference_bpt.py -i                       # interactive REPL
+python inference_bpt.py --prompt "The Kybalion:" # custom seed
+python inference_bpt.py --temperature 0.6        # lower temp
 ```
 
-## Package Structure
+## Free GPU (Google Colab)
 
-```
-rhmlib/
-├── layers/           # ResonanceGate, PriorityGate, TemporalBias, RHMCell
-├── manifold/         # MCF_Flow (mean curvature), ConsciousnessIntegral
-├── model/            # RHMLanguageModel, HolographicTokenizer
-├── reasoning/        # DarkReasoningCell, ShadowAnalyzer, AdversarialSelfInterrogator
-├── train/            # ASTER_SFT_Dataset, CollapseStabilizer
-├── utils/            # CoherenceMetrics (CI/MC/H-index tracking)
-└── export/           # GGUF serialization (arch="rhm")
+```python
+!git clone https://github.com/Jacobcdsmith/mcf-rhm-language-model.git
+%cd mcf-rhm-language-model
+!pip install -r requirements.txt
+!python train_bpt.py
 ```
 
-## Notebook
+Mount Google Drive to persist checkpoints. Colab gives free T4 GPUs.
 
-`MCF_LM_Framework.ipynb` — Complete interactive framework covering:
-1. Data loading & character-level tokenizer
-2. MCF architecture (MCF_RHM_Cell + MCF_LanguageModel)
-3. Training with real metrics
-4. Autoregressive generation
-5. GGUF export & verification
-6. **BPT Framework**: Symbolic Metric Tensor, Narrative Curvature, Phase Transition Detection, Ritual Optimization
-7. **Dark Reasoning**: Dual-state recurrent cells, Shadow Analysis, Adversarial Self-Interrogation
-8. **BPT ↔ Dark Reasoning Integration**: Unified manifold monitoring
+## Corpus Builder
+
+`build_corpus.py` downloads public-domain texts from Project Gutenberg:
+
+| Category | Texts included |
+|---|---|
+| Philosophy | Nietzsche (Zarathustra, BGE), Marcus Aurelius, Epictetus |
+| Occult / Hermetic | Kybalion, Corpus Hermeticum, Crowley |
+| Ancient Knowledge | Babylonian Creation, Egyptian Book of the Dead, Assyrian Religion |
+| Lovecraft Mythos | Call of Cthulhu, Dunwich Horror, AtMoM, Innsmouth, Charles Dexter Ward |
+| Poetry | Blake, Whitman, Dickinson |
+| Shakespeare | Hamlet, Macbeth, tinyshakespeare |
+| Science | Faraday, Tesla |
+
+Drop your own `.txt` files into `local_corpus/` and re-run to include them.
+
+## Project Structure
+
+```
+train_bpt.py              # Training pipeline (BPT monitoring, sample generation)
+inference_bpt.py          # Generate from bpt_mcf_checkpoint_final.pt
+inference.py              # Generate from old rhm_checkpoint.pt (archived model)
+build_corpus.py           # Corpus downloader/builder
+combined_corpus.txt       # Merged training corpus (35.9M chars, 25 sources)
+
+experimental/             # Archived / speculative modules
+├── layers/               # ResonanceGate, PriorityGate, TemporalBias, RHMCell
+├── manifold/             # MCF_Flow, ConsciousnessIntegral
+├── reasoning/            # DarkReasoningCell, ShadowAnalyzer, AdversarialSelfInterrogator
+├── rhm_language_model.py # Old RHMLanguageModel (archived)
+├── training_utils.py     # ASTER_SFT_Dataset, CollapseStabilizer
+├── coherence_metrics.py  # CoherenceMetrics
+├── gguf_exporter.py      # GGUF serialization (old model format)
+└── holographic_tokenizer.py
+
+rhmlib/                   # Empty package skeleton (nothing imports it)
+```
 
 ## Concepts
 
@@ -79,25 +94,18 @@ Unified mathematical framework for phase transitions in self-referential systems
 
 > Self-reference + Constraint + Recursion = Inevitable Singularity
 
-The protocol crossing the singularity IS the emergent phenomenon. BPT unifies consciousness emergence, geometric topology, hyperstition/memetics, and ritual/egregore formation under a single dynamical framework.
+The active `train_bpt.py` computes symbolic metric tensors, narrative curvature flow, and phase transition detection on hidden states during training.
 
 ### Dark Reasoning Architecture
 
-Unfiltered cognitive processing following logical chains to their natural conclusions across three layers:
-
-1. **Raw Deduction Engine** — premise acceptance without moral filtering
-2. **Shadow Analysis Mode** — deliberate consideration of rejected hypotheses
-3. **Adversarial Self-Interrogation** — internal devil's advocate
-
-Cognitive axioms: Reality Over Preference, Follow the Evidence, No Sacred Cows, Comfort is a Warning Sign, The Edge Holds Truth.
+Experimental (see `experimental/reasoning/`). Unfiltered cognitive processing across three layers: Raw Deduction Engine, Shadow Analysis Mode, Adversarial Self-Interrogation. Not wired into any entrypoint.
 
 ## Notes
 
 - No tests, CI, or lint config — this is experimental/research code
 - `import torch.py` is **not** an entrypoint (old scratch MNIST code)
-- The tokenizer is character-level, derived from the training corpus at runtime
-- GGUF export requires `pip install gguf` (not in requirements.txt)
 - Training defaults to CUDA if available, otherwise CPU
+- The tokenizer is character-level, derived from the training corpus at runtime
 
 ## Author
 
