@@ -29,6 +29,8 @@ python build_corpus.py
 
 # Train
 python train_bpt.py
+python train_bpt.py --ctc on --ctc-strength medium
+python train_bpt.py --ctc on --ctc-strength high --ctc-stabilize
 
 # Generate (from BPT checkpoint)
 python inference_bpt.py                          # default "ROMEO:", temp=0.8
@@ -69,6 +71,11 @@ Drop your own `.txt` files into `local_corpus/` and re-run to include them.
 ```
 train_bpt.py              # Training pipeline (BPT monitoring, sample generation)
 inference_bpt.py          # Generate from bpt_mcf_checkpoint_final.pt
+bpt/                      # Active shared BPT modules used by train/inference
+├── model.py              # MCF_RHM_Cell + MCF_LanguageModel
+├── monitoring.py         # SymbolicMetricTensor + BPTMonitor stack
+└── __init__.py
+
 inference.py              # Generate from old rhm_checkpoint.pt (archived model)
 build_corpus.py           # Corpus downloader/builder
 combined_corpus.txt       # Merged training corpus (35.9M chars, 25 sources)
@@ -106,6 +113,14 @@ Experimental (see `experimental/reasoning/`). Unfiltered cognitive processing ac
 - `import torch.py` is **not** an entrypoint (old scratch MNIST code)
 - Training defaults to CUDA if available, otherwise CPU
 - The tokenizer is character-level, derived from the training corpus at runtime
+
+## Experimental proposal workflow
+
+Experimental/against-the-grain ideas are welcome, but they should be proposed and approved before implementation:
+
+1. Capture proposal scope and target files.
+2. State expected behavior impact and rollback path.
+3. Wait for approval before coding the experiment.
 
 ## Author
 
