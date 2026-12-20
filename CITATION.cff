@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Smith"
+    given-names: "Jacob C."
+title: "mcf-rhm-language-model"
+license: MIT
+repository-code: "https://github.com/Jacobcdsmith/mcf-rhm-language-model"
